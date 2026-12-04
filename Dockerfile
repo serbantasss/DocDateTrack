@@ -4,13 +4,13 @@
 # .env.example and docs/deployment.md); uploaded files are stored in the /data/uploads volume.
 # The base image is pinned by digest for reproducible builds; Dependabot keeps it up to date.
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS deps
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm,sharing=locked \
     npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
 
 LABEL org.opencontainers.image.title="DocDateTrack" \
       org.opencontainers.image.description="Self-hosted web app that tracks the expiry dates of important documents and reminds you before they lapse." \
